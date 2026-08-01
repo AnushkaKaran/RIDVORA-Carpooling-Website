@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIDVORA - Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="search.html" class="nav-item">Search Ride</a>
+                <a href="offer.html" class="nav-item">Offer Ride</a>
+                <a href="myRide.html" class="nav-item">My Ride</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="contact.html" class="nav-item active">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="contact-hero">
+            <div class="hero-content">
+                <h1>Contact RIDVORA</h1>
+                <p>We're here to help you travel smarter.<br>Reach out anytime and our support team will be happy to assist you.</p>
+            </div>
+        </section>
+
+        <!-- Contact Information Cards -->
+        <section class="contact-cards-section container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3>Office Address</h3>
+                    <p>RIDVORA Headquarters<br>Pune, Maharashtra, India</p>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h3>Phone</h3>
+                    <p>+91 98765 43210</p>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <h3>Email</h3>
+                    <p>support@ridvora.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Working Hours</h3>
+                    <p>Monday – Saturday<br>9:00 AM – 7:00 PM</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Form & Map Section -->
+        <section class="form-map-section container">
+            <div class="form-map-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Send Us a Message</h2>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent!');">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="e.g. john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="What is this regarding?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="5" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Google Map -->
+                <div class="map-container">
+                    <h2>Our Location</h2>
+                    <div class="map-wrapper">
+                        <!-- Embedded Google Maps iframe for Pune, India -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04360431872!2d73.78056543167123!3d18.524603553428935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf2e67461101%3A0x828d43bf9d9ee343!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1689582103328!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section container">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find quick answers to common questions about RIDVORA.</p>
+            </div>
+            
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I book a ride?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Simply navigate to the "Search Ride" page, enter your pickup and drop locations, select your travel date, and browse through available verified drivers. Once you find a suitable match, click on "Book Ride" and follow the payment prompts.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I publish my ride?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Go to the "Offer Ride" page and fill out our multi-step wizard. You will need to provide your vehicle details, route information, departure time, and set a price per seat. Once published, passengers can easily book seats in your vehicle.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Which payment methods are accepted?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We support multiple payment gateways including UPI, Google Pay, PhonePe, Paytm, BHIM, as well as Credit and Debit Cards. Some drivers also accept cash payments directly.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I cancel a booking?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can cancel your booking from the "My Ride" dashboard. Refunds will be processed according to the cancellation policy set by the driver at the time of publishing the ride.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I contact support?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can reach our support team by filling out the contact form on this page, sending us an email at support@ridvora.com, or calling our helpline during working hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call To Action -->
+        <section class="cta-banner">
+            <div class="container cta-content">
+                <h2>Need Help With Your Journey?</h2>
+                <div class="cta-buttons">
+                    <a href="search.html" class="btn btn-primary-outline">Search Ride</a>
+                    <a href="offer.html" class="btn btn-white">Offer Ride</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                    <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+                </h3>
+                <p>Drive Together. Travel Smarter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="search.html">Search Ride</a>
+                <a href="offer.html">Offer Ride</a>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">Support</a>
+                <a href="contact.html">Contact Us</a>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/contact.js"></script>
+</body>
+</html>

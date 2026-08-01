@@ -1,0 +1,94 @@
+body {
+  /* margin: 0; */
+  height: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e0e5ec;
+  font-family: Arial, sans-serif;
+}
+
+/* outer shadow and inner light */
+.neumorphic {
+  background: #e0e5ec;
+  border-radius: 20px;
+  box-shadow:
+    10px 10px 20px #a3b1c6,
+    -10px -10px 20px #ffffff;
+}
+
+/* Inset shadow */
+/* .neumorphic-inset{
+            background: #e0e5ec;
+            border-radius: 20px;
+            box-shadow: inset 10px 10px 20px #a3b1c6, inset -10px -10px 20px #ffffff;
+        } */
+
+/* Styles the login card  */
+.neumorphic-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  width: 480px; /* Increased from 300px */
+  max-width: 90%; /* Responsive on smaller screens */
+  text-align: center;
+}
+h1 {
+  color: navy;
+  margin-bottom: 20px;
+}
+.neumorphic-input {
+  padding: 15px;
+  width: 90%;
+  font-size: 16px;
+  border: none;
+  outline: none;
+  margin-bottom: 25px;
+  color: #6d7582;
+}
+.neumorphic-input::placeholder {
+  color: #909eb3;
+}
+.neumorphic-button {
+  padding: 15px 30px; /*top right bottom left*/
+  width: 90%;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease; /*(what to animate,duration,speed,delay)*/
+  color: #6d7582;
+}
+
+/* .neumorphic a {
+            /* border: none; 
+            text-decoration: none;
+            color: #6d7582;
+            font-size: 16px;
+            cursor: pointer;
+        } */
+
+/* pressed effect */
+.neumorphic-button:active {
+  box-shadow:
+    inset 5px 5px 10px #a3b1c6,
+    inset -5px -5px 10px #ffffff;
+}
+
+.register-link {
+  margin-top: 25px;
+  font-size: 16px;
+  color: #767272;
+}
+
+.register-link a {
+  color: blue;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+  font-weight: 600;
+}

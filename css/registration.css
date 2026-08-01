@@ -1,0 +1,113 @@
+body {
+      
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e0e5ec;
+      /* color: #333; */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* min-height: 100vh; */
+    }
+
+    .container {
+      background-color: #e0e5ec;
+      padding: 35px 30px;
+      border-radius: 20px;
+      max-width: 550px;
+      width: 100%;
+      box-shadow: 10px 10px 20px #8e9093d1, -10px -10px 20px #ffffff;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 25px;
+      text-shadow: 1px 1px 1px #ffffff;
+    }
+
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: inset 10px 10px 20px #c1c4ca, inset -10px -10px 20px #ffffff;
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: block;
+      color: #666;
+    }
+
+    .form-group input {
+      width: 90%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: #e0e5ec;
+      color: #333;
+      font-weight: 500;
+      box-shadow: inset 6px 6px 10px #acb0b6, inset -6px -6px 10px #ffffff;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #a5a0a0;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background-color: #e0e5ec;
+      color: #1e5ac1;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 6px 6px 12px #c1c4ca, -6px -6px 12px #ffffff;
+      /* transition: box-shadow 0.3s ease, color 0.3s ease; */
+    }
+
+    button:hover {
+      color: #1565C0;
+      box-shadow: inset 4px 4px 8px #9596a0, inset -4px -4px 8px #ffffff;
+    }
+
+    p {
+      margin-top: 20px;
+      text-align: center;
+      color: #888;
+      font-weight: 600;
+    }
+
+    a {
+      color: #2979FF;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .radio-group{
+      display: flex;
+    }
+
+    
+    .radio-group label {
+      display: inline-block;
+      margin-right: 12px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    input[type="radio"] {
+      accent-color: #009688;
+      transform: scale(1.2);
+      margin-right: 4px;
+    }

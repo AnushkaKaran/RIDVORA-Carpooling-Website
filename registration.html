@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/registration.css">
+</head>
+<body>
+  <main class="container">
+    <h2>Create an Account</h2>
+    <form class="register-form" action="index.html">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your Name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your Email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Your phone number" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password" required />
+      </div>
+
+      <div class="radio-group">
+        <label>Gender :</label><br />
+          <label>
+            <input type="radio" name="gender" value="male" style="margin-right: 8px;" /> Male
+          </label><br />
+          <label>
+            <input type="radio" name="gender" value="female" style="margin-right: 8px;" /> Female
+          </label>
+      </div>
+      
+      <button type="submit">Register</button>
+      <!-- <a href=""><button type="submit">Register</button></a> -->
+
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </main>
+</body>
+</html>

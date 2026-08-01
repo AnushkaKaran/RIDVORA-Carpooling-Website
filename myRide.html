@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIDVORA - My Ride</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/myRide.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="search.html" class="nav-item">Search Ride</a>
+                <a href="offer.html" class="nav-item">Offer Ride</a>
+                <a href="myRide.html" class="nav-item active">My Ride</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="contact.html" class="nav-item">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Top Header -->
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">My Ride Dashboard</h1>
+                <p class="page-subtitle">Manage your published rides, bookings, and earnings.</p>
+            </div>
+            <a href="offer.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Offer New Ride</a>
+        </header>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(37, 99, 235, 0.1); color: var(--primary);">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>Total Published Rides</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.1); color: #F59E0B;">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>3</h3>
+                    <p>Upcoming Rides</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--secondary);">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>20</h3>
+                    <p>Completed Rides</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: rgba(99, 102, 241, 0.1); color: #6366F1;">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="text-green">₹12,450</h3>
+                    <p>Total Earnings</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rides Feed -->
+        <section class="rides-section" id="ridesFeed">
+            <!-- Will be populated by JS -->
+        </section>
+
+        <!-- Empty State (Hidden by default, shown via JS if no rides) -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                <i class="fa-solid fa-car-on"></i>
+            </div>
+            <h2>You haven't published any rides yet.</h2>
+            <p>Start sharing your journey and earn money while traveling.</p>
+            <a href="offer.html" class="btn btn-primary" style="margin-top:20px;">Offer Ride</a>
+        </div>
+    </main>
+
+    <!-- Modals -->
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Ride Details</h2>
+                <button class="close-modal" onclick="closeModal('viewModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="viewModalContent">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Ride Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Edit Ride</h2>
+                <button class="close-modal" onclick="closeModal('editModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="editPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Seats Left</label>
+                        <input type="number" id="editSeats" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure Time</label>
+                        <input type="time" id="editTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="editNotes" rows="3"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-light" onclick="closeModal('editModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-card modal-sm">
+            <div class="modal-body text-center">
+                <div class="warning-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h2>Delete Ride</h2>
+                <p>Are you sure you want to delete this ride? This action cannot be undone.</p>
+                <div class="modal-actions-center">
+                    <button class="btn btn-light" onclick="closeModal('deleteModal')">Cancel</button>
+                    <button class="btn btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                    <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+                </h3>
+                <p>Drive Together. Travel Smarter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="search.html">Search Ride</a>
+                <a href="offer.html">Offer Ride</a>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">Support</a>
+                <a href="contact.html">Contact Us</a>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/myRide.js"></script>
+</body>
+</html>

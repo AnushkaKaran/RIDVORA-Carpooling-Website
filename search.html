@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIDVORA - Search Ride</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="search.html" class="nav-item active">Search Ride</a>
+                <a href="offer.html" class="nav-item">Offer Ride</a>
+                <a href="myRide.html" class="nav-item">My Ride</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="contact.html" class="nav-item">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <!-- Search Hero -->
+        <header class="search-hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Find Your Perfect Ride</h1>
+                <p>Book safe, affordable and verified rides across India.</p>
+            </div>
+            
+            <div class="search-widget-wrapper">
+                <form class="search-card" id="mainSearchForm">
+                    <div class="search-field">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="input-wrapper">
+                            <label>From</label>
+                            <input type="text" id="fromLoc" placeholder="e.g. Mumbai" required>
+                        </div>
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <div class="input-wrapper">
+                            <label>To</label>
+                            <input type="text" id="toLoc" placeholder="e.g. Pune" required>
+                        </div>
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field">
+                        <i class="fa-regular fa-calendar"></i>
+                        <div class="input-wrapper">
+                            <label>Travel Date</label>
+                            <input type="date" id="travelDate" required>
+                        </div>
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field">
+                        <i class="fa-solid fa-user"></i>
+                        <div class="input-wrapper">
+                            <label>Passengers</label>
+                            <input type="number" id="passengers" min="1" max="8" value="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-search">Search Ride</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- Results Section (Initially Hidden) -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="container results-container">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <div class="filter-box">
+                        <div class="filter-header">
+                            <h3>Filters</h3>
+                            <button class="mobile-filter-close" id="closeMobileFilters"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <input type="range" min="300" max="2500" value="2500" class="slider" id="priceFilter">
+                            <div class="range-labels">
+                                <span>₹300</span>
+                                <span id="priceValue">₹2500</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Departure Time</h4>
+                            <label><input type="checkbox" class="time-filter" value="morning"> Morning (06:00 - 11:59)</label>
+                            <label><input type="checkbox" class="time-filter" value="afternoon"> Afternoon (12:00 - 17:59)</label>
+                            <label><input type="checkbox" class="time-filter" value="evening"> Evening (18:00 - 23:59)</label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Available Seats</h4>
+                            <label><input type="radio" name="seatsFilter" value="1" checked> 1+ Seats</label>
+                            <label><input type="radio" name="seatsFilter" value="2"> 2+ Seats</label>
+                            <label><input type="radio" name="seatsFilter" value="3"> 3+ Seats</label>
+                            <label><input type="radio" name="seatsFilter" value="4"> 4+ Seats</label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Vehicle Type</h4>
+                            <label><input type="checkbox" class="vehicle-filter" value="Hatchback" checked> Hatchback</label>
+                            <label><input type="checkbox" class="vehicle-filter" value="Sedan" checked> Sedan</label>
+                            <label><input type="checkbox" class="vehicle-filter" value="SUV" checked> SUV</label>
+                            <label><input type="checkbox" class="vehicle-filter" value="EV" checked> EV</label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Trust & Safety</h4>
+                            <label><input type="checkbox" id="verifiedFilter"> Verified Drivers Only <i class="fa-solid fa-circle-check" style="color:var(--secondary)"></i></label>
+                            <label><input type="checkbox" id="ratingFilter"> Top Rated (4.5+ <i class="fa-solid fa-star" style="color:#F59E0B"></i>)</label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Ride Cards Feed -->
+                <main class="rides-feed" id="ridesFeed">
+                    <div class="mobile-filter-toggle">
+                        <button class="btn btn-light" id="openMobileFilters"><i class="fa-solid fa-sliders"></i> Filters</button>
+                        <span class="results-count" id="resultsCount"></span>
+                    </div>
+                    <div id="ridesList">
+                        <!-- Cards will be injected via JS -->
+                    </div>
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <div class="empty-icon">🚗</div>
+                        <h2>No Rides Found</h2>
+                        <p>Try changing your route, travel date or filters.</p>
+                        <button class="btn btn-secondary empty-btn" id="modifySearchBtn">Modify Search</button>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-card premium-modal">
+            <div class="modal-header">
+                <h2>Book Your Ride</h2>
+                <button class="close-modal" id="closeBookingModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="booking-summary" id="modalBookingSummary">
+                    <!-- Injected by JS -->
+                </div>
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label>Passenger Name</label>
+                        <input type="text" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" placeholder="+91" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pickup Point</label>
+                        <input type="text" placeholder="Enter specific landmark" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select required>
+                            <option value="">Select Payment Method</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Google Pay">Google Pay</option>
+                            <option value="PhonePe">PhonePe</option>
+                            <option value="Paytm">Paytm</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Debit/Credit Card">Debit/Credit Card</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-gradient btn-full">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-card success-modal">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Booking Confirmed!</h2>
+            <p class="success-subtitle">Your ride has been successfully booked.</p>
+            
+            <div class="success-details" id="successDetails">
+                <!-- Injected by JS -->
+            </div>
+            
+            <div class="success-actions">
+                <button class="btn btn-gradient btn-full" id="trackRideBtn">Track Ride</button>
+                <button class="btn btn-light btn-full" id="backToSearchBtn">Back to Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tracker Modal -->
+    <div class="modal-overlay" id="trackerModal">
+        <div class="modal-card tracker-modal">
+            <div class="modal-header">
+                <h2>Journey Tracker</h2>
+                <button class="close-modal" id="closeTrackerModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="tracker-body">
+                <div class="tracker-route">
+                    <h3 id="trackerRouteTitle">Mumbai → Pune</h3>
+                    <p class="tracker-ride-id">Ride ID: <span id="trackerRideId">#RV89012</span></p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-step completed">
+                        <div class="step-indicator"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-content">
+                            <h4>Booking Confirmed</h4>
+                            <p>Your booking is confirmed.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="step-indicator"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-content">
+                            <h4>Driver Accepted</h4>
+                            <p>Driver is on the way.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step active">
+                        <div class="step-indicator"><i class="fa-solid fa-car"></i></div>
+                        <div class="step-content">
+                            <h4>Driver Reached Pickup</h4>
+                            <p>Please meet the driver at the pickup point.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-indicator"></div>
+                        <div class="step-content">
+                            <h4>Ride Started</h4>
+                            <p>Enjoy your journey.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-indicator"></div>
+                        <div class="step-content">
+                            <h4>Ride Completed</h4>
+                            <p>You have reached your destination.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                    <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+                </h3>
+                <p>Drive Together. Travel Smarter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="search.html">Search Ride</a>
+                <a href="offer.html">Offer Ride</a>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">Support</a>
+                <a href="contact.html">Contact Us</a>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/search.js"></script>
+</body>
+</html>

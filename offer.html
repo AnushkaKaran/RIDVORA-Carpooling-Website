@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIDVORA - Offer Ride</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/offer.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="search.html" class="nav-item">Search Ride</a>
+                <a href="offer.html" class="nav-item active">Offer Ride</a>
+                <a href="myRide.html" class="nav-item">My Ride</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="contact.html" class="nav-item">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="wizard-container">
+        <!-- Progress Tracker -->
+        <div class="wizard-header">
+            <h1 class="page-title">Publish Your Ride</h1>
+            <div class="progress-tracker">
+                <div class="step-indicator active" id="indicator-1">
+                    <div class="circle"><i class="fa-solid fa-user"></i></div>
+                    <span>Driver Details</span>
+                </div>
+                <div class="connector" id="connector-1"></div>
+                <div class="step-indicator" id="indicator-2">
+                    <div class="circle"><i class="fa-solid fa-car"></i></div>
+                    <span>Vehicle Details</span>
+                </div>
+                <div class="connector" id="connector-2"></div>
+                <div class="step-indicator" id="indicator-3">
+                    <div class="circle"><i class="fa-solid fa-route"></i></div>
+                    <span>Ride Details</span>
+                </div>
+                <div class="connector" id="connector-3"></div>
+                <div class="step-indicator" id="indicator-4">
+                    <div class="circle"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <span>Pricing & Payment</span>
+                </div>
+                <div class="connector" id="connector-4"></div>
+                <div class="step-indicator" id="indicator-5">
+                    <div class="circle"><i class="fa-solid fa-check-double"></i></div>
+                    <span>Review & Publish</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wizard Forms -->
+        <div class="wizard-body">
+            
+            <!-- STEP 1: Driver Details -->
+            <div class="wizard-step active" id="step-1">
+                <div class="step-card">
+                    <h2>Driver Information</h2>
+                    <p class="step-desc">Enter your personal details to verify your identity.</p>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="driverName" placeholder="e.g. Rahul Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="driverMobile" placeholder="+91">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="driverEmail" placeholder="e.g. rahul@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Driving License Number</label>
+                            <input type="text" id="driverLicense" placeholder="e.g. MH1220110065432">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="driverGender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="driverAge" placeholder="e.g. 28">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Emergency Contact</label>
+                            <input type="tel" id="driverEmergency" placeholder="Emergency mobile number">
+                        </div>
+                    </div>
+                </div>
+                <div class="step-actions right">
+                    <button class="btn btn-primary btn-next" onclick="nextStep(1)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Vehicle Details -->
+            <div class="wizard-step" id="step-2">
+                <div class="step-card">
+                    <h2>Vehicle Details</h2>
+                    <p class="step-desc">Provide your vehicle information for passenger safety.</p>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Vehicle Brand</label>
+                            <input type="text" id="vehicleBrand" placeholder="e.g. Hyundai">
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Model</label>
+                            <input type="text" id="vehicleModel" placeholder="e.g. Creta">
+                        </div>
+                        <div class="form-group">
+                            <label>Registration Number</label>
+                            <input type="text" id="vehicleReg" placeholder="e.g. MH 12 AB 1234">
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Type</label>
+                            <select id="vehicleType">
+                                <option value="">Select Type</option>
+                                <option value="Hatchback">Hatchback</option>
+                                <option value="Sedan">Sedan</option>
+                                <option value="SUV">SUV</option>
+                                <option value="EV">EV</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Available Seats (excluding driver)</label>
+                            <input type="number" id="vehicleSeats" placeholder="e.g. 3">
+                        </div>
+                    </div>
+
+                    <h3 class="amenities-title">Amenities & Rules</h3>
+                    <div class="amenities-grid">
+                        <div class="amenity-toggle">
+                            <span>AC Available</span>
+                            <label class="switch">
+                                <input type="checkbox" id="amenityAC" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="amenity-toggle">
+                            <span>Luggage Allowed</span>
+                            <label class="switch">
+                                <input type="checkbox" id="amenityLuggage" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="amenity-toggle">
+                            <span>Music Allowed</span>
+                            <label class="switch">
+                                <input type="checkbox" id="amenityMusic" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="amenity-toggle">
+                            <span>Smoking Allowed</span>
+                            <label class="switch">
+                                <input type="checkbox" id="amenitySmoking">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="amenity-toggle">
+                            <span>Pets Allowed</span>
+                            <label class="switch">
+                                <input type="checkbox" id="amenityPets">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-actions split">
+                    <button class="btn btn-light btn-prev" onclick="prevStep(2)"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-primary btn-next" onclick="nextStep(2)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Ride Details -->
+            <div class="wizard-step" id="step-3">
+                <div class="step-card">
+                    <h2>Ride Details</h2>
+                    <p class="step-desc">Where and when are you traveling?</p>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Pickup City</label>
+                            <select id="rideFrom">
+                                <option value="">Select City</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Ahmedabad">Ahmedabad</option>
+                                <option value="Rajkot">Rajkot</option>
+                                <option value="Surat">Surat</option>
+                                <option value="Vadodara">Vadodara</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination City</label>
+                            <select id="rideTo">
+                                <option value="">Select City</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Ahmedabad">Ahmedabad</option>
+                                <option value="Rajkot">Rajkot</option>
+                                <option value="Surat">Surat</option>
+                                <option value="Vadodara">Vadodara</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pickup Landmark</label>
+                            <input type="text" id="ridePickup" placeholder="e.g. Shivaji Nagar Station">
+                        </div>
+                        <div class="form-group">
+                            <label>Drop Landmark</label>
+                            <input type="text" id="rideDrop" placeholder="e.g. Andheri East">
+                        </div>
+                        <div class="form-group">
+                            <label>Journey Date</label>
+                            <input type="date" id="rideDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Departure Time</label>
+                            <input type="time" id="rideDepTime">
+                        </div>
+                        <div class="form-group">
+                            <label>Estimated Arrival Time</label>
+                            <input type="time" id="rideArrTime">
+                        </div>
+                        <div class="form-group">
+                            <label>Select Route</label>
+                            <select id="rideRoutePref">
+                                <option value="Highway">Expressway / Highway</option>
+                                <option value="Scenic">Scenic Route</option>
+                                <option value="Fastest">Fastest Route</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Add Stop (Optional)</label>
+                            <input type="text" id="rideStops" placeholder="e.g. Lonavala">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Ride Description</label>
+                            <textarea id="rideDesc" rows="3" placeholder="Any additional information for passengers..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-actions split">
+                    <button class="btn btn-light btn-prev" onclick="prevStep(3)"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-primary btn-next" onclick="nextStep(3)">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Pricing & Payment -->
+            <div class="wizard-step" id="step-4">
+                <div class="step-card">
+                    <h2>Pricing & Payments</h2>
+                    <p class="step-desc">Set your price and preferred payment methods.</p>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Price Per Seat</label>
+                            <div class="price-input-wrapper">
+                                <span class="currency">₹</span>
+                                <input type="number" id="ridePrice" placeholder="e.g. 450">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <input type="text" value="INR ONLY" disabled class="disabled-input">
+                        </div>
+                    </div>
+
+                    <h3 class="amenities-title">Accepted Payment Methods</h3>
+                    <div class="payment-methods-grid">
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="UPI" checked>
+                            <div class="payment-content">
+                                <i class="fa-solid fa-qrcode" style="color: #10B981;"></i>
+                                <span>UPI</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="Google Pay">
+                            <div class="payment-content">
+                                <i class="fa-brands fa-google-pay" style="color: #2563EB;"></i>
+                                <span>Google Pay</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="PhonePe">
+                            <div class="payment-content">
+                                <i class="fa-solid fa-p" style="color: #6D28D9;"></i>
+                                <span>PhonePe</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="Paytm">
+                            <div class="payment-content">
+                                <i class="fa-solid fa-wallet" style="color: #0284C7;"></i>
+                                <span>Paytm</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="BHIM">
+                            <div class="payment-content">
+                                <i class="fa-solid fa-building-columns" style="color: #F97316;"></i>
+                                <span>BHIM</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="Cash">
+                            <div class="payment-content">
+                                <i class="fa-solid fa-money-bill" style="color: #475569;"></i>
+                                <span>Cash</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="Debit Card">
+                            <div class="payment-content">
+                                <i class="fa-regular fa-credit-card" style="color: #F59E0B;"></i>
+                                <span>Debit Card</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="checkbox" name="paymentMethod" value="Credit Card">
+                            <div class="payment-content">
+                                <i class="fa-solid fa-credit-card" style="color: #EF4444;"></i>
+                                <span>Credit Card</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="policy-section">
+                        <div class="form-group full-width">
+                            <label>Cancellation Policy</label>
+                            <select id="ridePolicy">
+                                <option value="Flexible">Flexible - Full refund up to 1 hr before departure</option>
+                                <option value="Moderate">Moderate - 50% refund up to 12 hrs before</option>
+                                <option value="Strict">Strict - No refund within 24 hrs</option>
+                            </select>
+                        </div>
+                        
+                        <div class="amenities-grid" style="margin-top:20px;">
+                            <div class="amenity-toggle">
+                                <span>Instant Booking (Auto-accept)</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="rideInstant">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="amenity-toggle">
+                                <span>Women Only Ride</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="rideWomenOnly">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-actions split">
+                    <button class="btn btn-light btn-prev" onclick="prevStep(4)"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-primary btn-next" onclick="nextStep(4)">Review & Publish <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Review & Publish -->
+            <div class="wizard-step" id="step-5">
+                <div class="review-layout">
+                    <div class="review-main">
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h3><i class="fa-solid fa-user"></i> Driver Summary</h3>
+                                <button class="btn-edit" onclick="goToStep(1)">Edit</button>
+                            </div>
+                            <div class="summary-content" id="summaryDriver">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h3><i class="fa-solid fa-car"></i> Vehicle Summary</h3>
+                                <button class="btn-edit" onclick="goToStep(2)">Edit</button>
+                            </div>
+                            <div class="summary-content" id="summaryVehicle">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h3><i class="fa-solid fa-route"></i> Ride Summary</h3>
+                                <button class="btn-edit" onclick="goToStep(3)">Edit</button>
+                            </div>
+                            <div class="summary-content" id="summaryRide">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <h3><i class="fa-solid fa-indian-rupee-sign"></i> Payment Summary</h3>
+                                <button class="btn-edit" onclick="goToStep(4)">Edit</button>
+                            </div>
+                            <div class="summary-content" id="summaryPayment">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-sidebar">
+                        <div class="earnings-card">
+                            <h3>Estimated Earnings</h3>
+                            <div class="earnings-row">
+                                <span>Seats</span>
+                                <span id="earnSeats">0</span>
+                            </div>
+                            <div class="earnings-row">
+                                <span>Price per seat</span>
+                                <span id="earnPrice">₹0</span>
+                            </div>
+                            <div class="earnings-row">
+                                <span>Platform Fee</span>
+                                <span class="negative">-₹0</span>
+                            </div>
+                            <div class="earnings-divider"></div>
+                            <div class="earnings-row total">
+                                <span>Net Earnings</span>
+                                <span id="earnTotal" class="text-green">₹0</span>
+                            </div>
+                            <button class="btn btn-gradient btn-full btn-publish" onclick="publishRide()">Publish Ride</button>
+                            <button class="btn btn-light btn-full" style="margin-top: 12px;" onclick="prevStep(5)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUCCESS PAGE -->
+            <div class="wizard-step" id="step-success">
+                <div class="success-container">
+                    <div class="success-icon-large">
+                        <div class="pulse-ring"></div>
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2>Ride Published Successfully!</h2>
+                    <p>Your ride is now visible to passengers searching for this route.</p>
+                    <div class="ride-id-box">
+                        Ride ID: <span id="publishedRideId">RID20261234</span>
+                    </div>
+                    <div class="success-buttons">
+                        <a href="myRide.html" class="btn btn-primary">View My Rides</a>
+                        <button class="btn btn-secondary" onclick="location.reload()">Offer Another Ride</button>
+                        <a href="index.html" class="btn btn-light">Back Home</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-location-dot" style="color: #10B981; font-size: 1em;"></i> 
+                    <span style="font-weight: 800; font-family: 'Poppins', sans-serif;"><span style="color: #10B981;">RID</span><span style="color: #2563EB;">VORA</span></span>
+                </h3>
+                <p>Drive Together. Travel Smarter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="search.html">Search Ride</a>
+                <a href="offer.html">Offer Ride</a>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">Support</a>
+                <a href="contact.html">Contact Us</a>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/offer.js"></script>
+</body>
+</html>
